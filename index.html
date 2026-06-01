@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UTRUX</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:tahoma}
+body{
+background:#050816;
+color:#fff;
+min-height:100vh;
+overflow-x:hidden;
+padding-bottom:100px;
+}
+
+/* Animated Background */
+.bg{
+position:fixed;
+inset:0;
+z-index:-2;
+background:linear-gradient(-45deg,#0f172a,#1e293b,#312e81,#7c3aed);
+background-size:400% 400%;
+animation:gradient 12s ease infinite;
+}
+@keyframes gradient{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+.bubble{
+position:fixed;
+border-radius:50%;
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(5px);
+animation:float 15s linear infinite;
+z-index:-1;
+}
+@keyframes float{
+from{transform:translateY(120vh)}
+to{transform:translateY(-150px)}
+}
+
+.page{
+display:none;
+padding:20px;
+animation:fade .4s;
+}
+.page.active{display:block;}
+@keyframes fade{
+from{opacity:0;transform:translateY(20px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+.profile-card{
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(15px);
+border:1px solid rgba(255,255,255,.15);
+border-radius:25px;
+padding:25px;
+text-align:center;
+margin-top:15px;
+}
+
+.avatar{
+width:130px;
+height:130px;
+margin:auto;
+border-radius:50%;
+background:linear-gradient(45deg,#3b82f6,#8b5cf6);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:60px;
+font-weight:bold;
+box-shadow:0 0 40px rgba(139,92,246,.5);
+}
+
+.name{
+font-size:32px;
+margin-top:15px;
+font-weight:bold;
+}
+
+.bio{
+margin-top:10px;
+color:#cbd5e1;
+line-height:1.8;
+}
+
+.btn{
+display:block;
+text-decoration:none;
+background:linear-gradient(45deg,#2563eb,#8b5cf6);
+color:white;
+padding:15px;
+margin-top:20px;
+border-radius:15px;
+font-weight:bold;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+margin-top:20px;
+}
+
+.stat{
+background:rgba(255,255,255,.05);
+padding:15px;
+border-radius:15px;
+text-align:center;
+}
+
+.video-card{
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(10px);
+padding:15px;
+border-radius:20px;
+margin-bottom:15px;
+border:1px solid rgba(255,255,255,.1);
+}
+
+.thumb{
+height:180px;
+border-radius:15px;
+background:linear-gradient(45deg,#1e293b,#334155);
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:50px;
+}
+
+.video-title{
+font-size:20px;
+margin-top:10px;
+}
+
+.video-desc{
+color:#cbd5e1;
+margin-top:5px;
+}
+
+.views{
+color:#60a5fa;
+margin-top:8px;
+}
+
+.comment-box{
+background:rgba(255,255,255,.08);
+padding:20px;
+border-radius:20px;
+}
+
+textarea{
+width:100%;
+height:140px;
+border:none;
+border-radius:15px;
+padding:15px;
+resize:none;
+}
+
+.send{
+width:100%;
+margin-top:10px;
+padding:15px;
+border:none;
+border-radius:15px;
+background:linear-gradient(45deg,#2563eb,#8b5cf6);
+color:white;
+font-size:16px;
+}
+
+.bottom{
+position:fixed;
+bottom:15px;
+left:50%;
+transform:translateX(-50%);
+width:95%;
+max-width:500px;
+height:75px;
+background:rgba(17,24,39,.85);
+backdrop-filter:blur(20px);
+border-radius:40px;
+display:flex;
+justify-content:space-around;
+align-items:center;
+box-shadow:0 0 30px rgba(0,0,0,.4);
+}
+
+.bottom button{
+background:none;
+border:none;
+color:white;
+font-size:13px;
+cursor:pointer;
+}
+
+.icon{
+width:50px;
+height:50px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+background:rgba(255,255,255,.08);
+margin:auto;
+font-size:20px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<div class="bubble" style="width:80px;height:80px;left:10%;animation-duration:20s"></div>
+<div class="bubble" style="width:50px;height:50px;left:30%;animation-duration:16s"></div>
+<div class="bubble" style="width:90px;height:90px;left:60%;animation-duration:22s"></div>
+<div class="bubble" style="width:60px;height:60px;left:85%;animation-duration:18s"></div>
+
+<!-- CHANNEL HOME -->
+
+<div id="channel" class="page active">
+
+<div class="profile-card">
+
+<div class="avatar">U</div>
+
+<div class="name">UTRUX</div>
+
+<div class="bio">
+به کانال رسمی آپارات UTRUX خوش آمدید
+</div>
+
+<a class="btn" href="https://www.aparat.com/utrux" target="_blank">
+ورود به کانال آپارات
+</a>
+
+<div class="stats">
+<div class="stat">30<br>ویدیو</div>
+<div class="stat">0<br>بازدید</div>
+<div class="stat">0<br>دنبال‌کننده</div>
+</div>
+
+</div>
+
+</div>
+
+<!-- VIDEOS -->
+
+<div id="videos" class="page">
+
+<div class="video-card"><div class="thumb">🎬</div><div class="video-title">ویدیو 1</div><div class="video-desc">توضیحات ویدیو</div><div class="views">👁 0</div></div>
+<div class="video-card"><div class="thumb">🎬</div><div class="video-title">ویدیو 2</div><div class="video-desc">توضیحات ویدیو</div><div class="views">👁 0</div></div>
+<div class="video-card"><div class="thumb">🎬</div><div class="video-title">ویدیو 3</div><div class="video-desc">توضیحات ویدیو</div><div class="views">👁 0</div></div>
+<div class="video-card"><div class="thumb">🎬</div><div class="video-title">ویدیو 4</div><div class="video-desc">توضیحات ویدیو</div><div class="views">👁 0</div></div>
+<div class="video-card"><div class="thumb">🎬</div><div class="video-title">ویدیو 5</div><div class="video-desc">توضیحات ویدیو</div><div class="views">👁 0</div></div>
+
+</div>
+
+<!-- PROFILE -->
+
+<div id="profile" class="page">
+
+<div class="profile-card">
+
+<div class="avatar">👤</div>
+
+<div class="name">پروفایل کاربر</div>
+
+<div class="bio">
+بخش پروفایل
+</div>
+
+</div>
+
+</div>
+
+<!-- COMMENTS -->
+
+<div id="comments" class="page">
+
+<div class="comment-box">
+
+<h2>ارسال نظر</h2>
+
+<br>
+
+<textarea placeholder="نظر خود را بنویسید..."></textarea>
+
+<button class="send">
+ارسال نظر
+</button>
+
+</div>
+
+</div>
+
+<div class="bottom">
+
+<button onclick="showPage('channel')">
+<div class="icon">🏠</div>
+کانال
+</button>
+
+<button onclick="showPage('videos')">
+<div class="icon">🎬</div>
+ویدیوها
+</button>
+
+<button onclick="showPage('profile')">
+<div class="icon">👤</div>
+پروفایل
+</button>
+
+<button onclick="showPage('comments')">
+<div class="icon">💬</div>
+نظر
+</button>
+
+</div>
+
+<script>
+function showPage(id){
+document.querySelectorAll('.page').forEach(p=>{
+p.classList.remove('active');
+});
+document.getElementById(id).classList.add('active');
+}
+</script>
+
+</body>
+</html>
